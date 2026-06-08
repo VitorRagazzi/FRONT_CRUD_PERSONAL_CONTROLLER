@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2 class="title">Personal Controller</h2>
+      <p class="subtitle">Gerencie os alunos cadastrados</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="abrirModal()">
+      <mat-icon>add</mat-icon> Novo aluno
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Buscar por nome</mat-label>
+    <input matInput [(ngModel)]="busca" (input)="filtrar()" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-card>
+    <table mat-table [dataSource]="dataSource" class="w-100">
+
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let a">
+          <span class="badge-id">#{{ a.id }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef>Nome</th>
+        <td mat-cell *matCellDef="let a">{{ a.nome }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>E-mail</th>
+        <td mat-cell *matCellDef="let a">{{ a.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="telefone">
+        <th mat-header-cell *matHeaderCellDef>Telefone</th>
+        <td mat-cell *matCellDef="let a">{{ a.telefone }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let a">
+          <button mat-icon-button color="primary" (click)="abrirModal(a)" matTooltip="Editar">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="excluir(a.id!)" matTooltip="Excluir">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell empty" colspan="5">Nenhum aluno encontrado.</td>
+      </tr>
+    </table>
+  </mat-card>
+</div>

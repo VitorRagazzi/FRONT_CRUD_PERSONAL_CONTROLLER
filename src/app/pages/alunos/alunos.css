@@ -1,0 +1,8 @@
+.page { padding: 2rem; max-width: 960px; margin: 0 auto; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.title { font-size: 1.5rem; font-weight: 600; margin: 0; }
+.subtitle { font-size: 0.875rem; color: #6c757d; margin: 0; }
+.search-field { width: 100%; margin-bottom: 1rem; }
+.badge-id { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.w-100 { width: 100%; }
+.empty { text-align: center; padding: 2rem; color: #999; }
